@@ -14,16 +14,17 @@ h1, h2, h3 { font-family: var(--font-heading); color: var(--heading); font-weigh
 .contact-bar {
   background: var(--contact-bar-bg);
   color: var(--contact-bar-text);
-  font-size: 11px;
-  letter-spacing: .15px;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: .2px;
   border-bottom: 1px solid var(--contact-bar-border);
   transition: background-color .25s ease, color .25s ease, border-color .25s ease;
 }
 .contact-inner { display: flex; justify-content: space-between; align-items: center; min-height: 38px; }
 .contact-inner span, .contact-inner a, .contact-inner > div { display: flex; align-items: center; gap: 9px; }
 .contact-inner > div { gap: 25px; }
-.contact-inner a { color: inherit; transition: color .2s ease; }
-.contact-inner a:hover { color: var(--contact-bar-link-hover); }
+.contact-inner a { color: inherit; transition: color .2s ease, opacity .2s ease; }
+.contact-inner a:hover { color: var(--contact-bar-link-hover); opacity: 0.85; }
 .contact-inner .icon { width: 14px; height: 14px; }
 .site-header { background: var(--surface); border-bottom: 1px solid var(--border-subtle); position: sticky; top: 0; z-index: 20; transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease; }
 .site-header.is-scrolled { box-shadow: 0 8px 28px #17203312; }
