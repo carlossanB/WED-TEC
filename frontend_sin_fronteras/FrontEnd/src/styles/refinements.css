@@ -168,25 +168,25 @@ html, body { overflow-x: clip; }
 /* Featured services: panoramic banner, useful topic routes and compact image-led cards. */
 .services-showcase { overflow: hidden; background: var(--page-background); }
 .services-showcase::before { display: none; }
-.services-showcase-banner { position: relative; display: flex; align-items: center; min-height: 355px; isolation: isolate; background: #e9f7fb; }
+.services-showcase-banner { position: relative; display: flex; align-items: center; min-height: 355px; isolation: isolate; background: var(--surface-muted); }
 .services-showcase-banner > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
 .services-showcase-banner::after { position: absolute; inset: 0; z-index: -1; content: ''; background: linear-gradient(90deg, #f7fcff 0%, #f7fcfff0 29%, #f7fcff80 54%, transparent 78%); pointer-events: none; }
 .services-showcase-banner-content { padding-block: 47px; }
-.services-showcase-banner-content .eyebrow { color: #087999; }
-.services-showcase-banner-content h2 { max-width: 560px; margin-top: 12px; color: #102a43; font-family: var(--font-heading); font-size: clamp(28px, 3.05vw, 43px); font-weight: 800; letter-spacing: -1.6px; line-height: 1.16; }
-.services-showcase-banner-content h2 span { color: #069ab0; }
-.services-showcase-banner-content p { max-width: 455px; margin-top: 17px; color: #365672; font-size: 13px; line-height: 1.75; }
-.services-banner-link { display: inline-flex; align-items: center; gap: 11px; margin-top: 22px; padding-bottom: 4px; border-bottom: 1px solid #0899b0; color: #006e8e; font-size: 12px; font-weight: 700; }
-.services-banner-link:hover { gap: 16px; color: #004e71; }
+.services-showcase-banner-content .eyebrow { color: var(--secondary); font-weight: 800; letter-spacing: 1.5px; }
+.services-showcase-banner-content h2 { max-width: 560px; margin-top: 12px; color: var(--heading); font-family: var(--font-heading); font-size: clamp(28px, 3.05vw, 43px); font-weight: 800; letter-spacing: -1.6px; line-height: 1.16; }
+.services-showcase-banner-content h2 span { color: var(--heading); font-weight: 800; }
+.services-showcase-banner-content p { max-width: 455px; margin-top: 17px; color: var(--muted); font-size: 13.5px; line-height: 1.75; }
+.services-banner-link { display: inline-flex; align-items: center; gap: 11px; margin-top: 22px; padding-bottom: 4px; border-bottom: 2px solid var(--accent); color: var(--primary); font-size: 13px; font-weight: 750; }
+.services-banner-link:hover { gap: 16px; color: var(--primary); border-bottom-color: var(--primary); }
 .services-banner-link .icon { width: 16px; }
 .services-showcase-body { padding-block: 33px 48px; }
 .services-topic-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; }
-.services-topic-pill { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 10px; min-height: 43px; padding: 0 17px; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--surface-muted); color: var(--heading); font-size: 11px; font-weight: 650; white-space: nowrap; }
+.services-topic-pill { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 10px; min-height: 43px; padding: 0 17px; border: 1.5px solid var(--border-subtle); border-radius: 999px; background: var(--surface); color: var(--heading); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
 .services-topic-pill .icon { width: 17px; height: 17px; color: var(--secondary); }
 .services-topic-pill:hover { border-color: var(--secondary); background: var(--surface-hover); transform: translateY(-2px); }
-.services-topic-pill.is-featured { border-color: #0799ae; background: #0799ae; color: #fff; }
+.services-topic-pill.is-featured { border-color: var(--brand-strong); background: var(--brand-strong); color: #fff; box-shadow: 0 4px 14px rgba(0, 46, 127, 0.25); }
 .services-topic-pill.is-featured .icon { color: #fff; }
-.services-topic-pill.is-featured:hover { background: #087c98; }
+.services-topic-pill.is-featured:hover { background: #002260; border-color: #002260; }
 .services-showcase .service-category-grid { gap: 20px; margin-top: 28px; }
 .services-showcase .service-category-card { display: flex; flex-direction: column; border-radius: 12px; }
 .services-showcase .service-category-media { height: 188px; }
