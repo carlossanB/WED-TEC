@@ -426,7 +426,7 @@ h1 span { color: var(--accent); font-weight: 800; }
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(90deg, #0919351a 20%, #091935c7 100%);
+  background: linear-gradient(90deg, rgba(0, 46, 127, 0.08) 20%, rgba(0, 20, 60, 0.75) 100%);
 }
 
 .process-media > span {
@@ -434,13 +434,14 @@ h1 span { color: var(--accent); font-weight: 800; }
   right: 18px;
   bottom: 16px;
   z-index: 2;
-  max-width: 180px;
+  max-width: 185px;
   color: #fff;
   font-family: var(--font-heading);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.4;
+  font-size: 14.5px;
+  font-weight: 750;
+  line-height: 1.35;
   text-align: right;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
 .trust-section {
@@ -499,14 +500,14 @@ h1 span { color: var(--accent); font-weight: 800; }
   }
 
   .process-media {
-    height: 118px;
+    height: 160px;
   }
 
   .process-media > span {
     right: 14px;
     bottom: 12px;
-    max-width: 150px;
-    font-size: 12px;
+    max-width: 160px;
+    font-size: 13px;
   }
 
   .trust-visual {
@@ -614,7 +615,7 @@ h1 span { color: var(--secondary); }
   .service-category-media { height: 170px; }
   .service-category-content p { min-height: auto; }
   .process-section { padding-block: 62px; }
-  .process-media { height: 136px; }
+  .process-media { height: 160px; }
   .steps-grid { grid-template-columns: 1fr; gap: 29px; margin-top: 38px; }
   .trust-section { padding-block: 65px; }
   .trust-section h2 { font-size: 34px; }

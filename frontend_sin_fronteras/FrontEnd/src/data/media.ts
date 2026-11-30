@@ -9,6 +9,7 @@ import trustDesktop from '../assets/images/optimized/trust-couple-1000.jpg'
 import trustMobile from '../assets/images/optimized/trust-couple-720.jpg'
 import statueOfLibertyHero from '../assets/images/optimized/estatua-libertad-atardecer.webp'
 import statusFamily from '../assets/images/familia-bandera-estados-unidos.webp'
+import teamSinFronterasImg from '../assets/images/equipo-sin-fronteras.jpg'
 
 export const siteImages = {
   heroStatue: {
@@ -68,6 +69,21 @@ export const siteImages = {
     },
     alt: 'Una persona completa un formulario migratorio',
     objectPosition: 'center',
+  },
+
+  teamSinFronteras: {
+    desktop: {
+      src: teamSinFronterasImg,
+      width: 1024,
+      height: 576,
+    },
+    mobile: {
+      src: teamSinFronterasImg,
+      width: 1024,
+      height: 576,
+    },
+    alt: 'Equipo de colaboradores y asesores de Servicios Migratorios Sin Fronteras',
+    objectPosition: 'center 20%',
   },
 
   trustCouple: {
