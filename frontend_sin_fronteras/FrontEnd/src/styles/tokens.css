@@ -9,6 +9,10 @@
   --white: #ffffff;
   --border: #dce3ee;
   --brand-strong: #002E7F;
+  --contact-bar-bg: #002E7F;
+  --contact-bar-text: #ffffff;
+  --contact-bar-link-hover: #ffc100;
+  --contact-bar-border: rgba(255, 255, 255, 0.12);
   --heading: #002E7F;
   --on-accent: #002E7F;
   --page-background: #f8fafc;
@@ -40,6 +44,10 @@
   --white: #ffffff;
   --border: #1e3a5f;
   --brand-strong: #002E7F;
+  --contact-bar-bg: #071524;
+  --contact-bar-text: #e2e8f0;
+  --contact-bar-link-hover: #ffc100;
+  --contact-bar-border: #193352;
   --heading: #ffffff;
   --on-accent: #002E7F;
   --page-background: #071524;

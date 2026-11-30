@@ -11,10 +11,19 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--font-heading); color: var(--heading); font-weight: 800; }
 .container { width: min(1240px, calc(100% - 96px)); margin-inline: auto; }
 .icon { flex-shrink: 0; }
-.contact-bar { background: var(--brand-strong); color: var(--white); font-size: 11px; letter-spacing: .15px; }
+.contact-bar {
+  background: var(--contact-bar-bg);
+  color: var(--contact-bar-text);
+  font-size: 11px;
+  letter-spacing: .15px;
+  border-bottom: 1px solid var(--contact-bar-border);
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
 .contact-inner { display: flex; justify-content: space-between; align-items: center; min-height: 38px; }
 .contact-inner span, .contact-inner a, .contact-inner > div { display: flex; align-items: center; gap: 9px; }
 .contact-inner > div { gap: 25px; }
+.contact-inner a { color: inherit; transition: color .2s ease; }
+.contact-inner a:hover { color: var(--contact-bar-link-hover); }
 .contact-inner .icon { width: 14px; height: 14px; }
 .site-header { background: var(--surface); border-bottom: 1px solid var(--border-subtle); position: sticky; top: 0; z-index: 20; transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease; }
 .site-header.is-scrolled { box-shadow: 0 8px 28px #17203312; }
@@ -528,7 +537,6 @@ body {
   background: radial-gradient(58rem 38rem at 4% -8%, var(--atmosphere-a) 0%, transparent 64%), var(--page-background);
 }
 
-.contact-bar { background: var(--brand-strong); }
 .header-inner { min-height: 82px; }
 .site-header { background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(14px); }
 .wordmark > span { letter-spacing: 4px; }
@@ -603,7 +611,9 @@ h1 span { color: var(--secondary); }
 }
 
 @media (max-width: 760px) {
-  .contact-bar { display: none; }
+  .contact-inner { justify-content: center; min-height: 34px; font-size: 11px; }
+  .contact-inner > span { display: none; }
+  .contact-inner > div { gap: 20px; }
   .header-inner { min-height: 72px; }
   .hero { padding-top: 35px; }
   .hero-visual { height: 350px; }
