@@ -4,9 +4,9 @@ import Icon from "./Icon"
 type Theme = "light" | "dark"
 
 function getInitialTheme(): Theme {
-  const savedTheme = window.localStorage.getItem("sf-theme")
-  if (savedTheme === "light" || savedTheme === "dark") return savedTheme
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+  const savedTheme = window.localStorage.getItem("sf-theme-v2")
+  if (savedTheme === "dark") return "dark"
+  return "light"
 }
 
 export default function ThemeToggle() {
@@ -14,7 +14,7 @@ export default function ThemeToggle() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    window.localStorage.setItem("sf-theme", theme)
+    window.localStorage.setItem("sf-theme-v2", theme)
   }, [theme])
 
   const nextTheme: Theme = theme === "light" ? "dark" : "light"
