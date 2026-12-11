@@ -13,8 +13,8 @@ export default function NeedShortcuts() {
           <div className="needs-heading-main">
             <h2 id="needs-heading-title">¿Qué necesitas hoy?</h2>
             <p>
-              No tienes que conocer el nombre técnico del formulario. Elige tu situación actual para
-              ir directo al trámite que te corresponde.
+              No tienes que conocer el nombre técnico del formulario. Explora la opción que mejor
+              describe el trámite sobre el que buscas información.
             </p>
           </div>
         </div>

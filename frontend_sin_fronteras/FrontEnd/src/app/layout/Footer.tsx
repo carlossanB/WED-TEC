@@ -3,7 +3,7 @@ import logoBlue from "@/assets/icons/statue_symbol.png"
 import logoWhite from "@/assets/icons/statue_symbol_white.png"
 import { contact } from "@/data/navigation"
 
-export default function Footer({ onSelect }: { onSelect?: (title: string) => void }) {
+export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
@@ -63,7 +63,6 @@ export default function Footer({ onSelect }: { onSelect?: (title: string) => voi
           <div>
             <Link href="/politica-de-privacidad">Políticas de Privacidad</Link>
             <Link href="/terminos-y-condiciones">Términos y Condiciones</Link>
-            <button onClick={() => onSelect && onSelect("Redes sociales")}>Redes sociales ↗</button>
           </div>
         </div>
         <p className="footer-legal">

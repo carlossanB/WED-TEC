@@ -11,7 +11,7 @@ const topics = [
   { label: "Protección", icon: "shield", href: "/servicios?categoria=proteccion" },
   { label: "Familia", icon: "people", href: "/servicios?categoria=familia-alivio" },
   { label: "Estatus y trabajo", icon: "briefcase", href: "/servicios?categoria=estatus-trabajo" },
-  { label: "Defensa en corte", icon: "scale", href: "/servicios?categoria=defensa-corte" },
+  { label: "Procesos en corte", icon: "scale", href: "/servicios?categoria=procesos-corte" },
 ]
 
 const serviceCategories = [

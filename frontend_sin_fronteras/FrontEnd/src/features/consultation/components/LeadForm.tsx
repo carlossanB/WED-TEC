@@ -62,7 +62,7 @@ export default function LeadForm({ initialService = "", onClose }: LeadFormProps
         rawMsg.includes("Load failed")
 
       const msg = isNetworkError
-        ? "No se pudo conectar con el servidor backend (puerto 3001). Asegúrate de iniciar el backend (`pnpm dev` en BackendSinFronteras) o comunícate directamente por WhatsApp o teléfono."
+        ? "No pudimos enviar tu solicitud en este momento por un problema de conexión. Por favor intenta de nuevo en unos instantes o comunícate directamente por WhatsApp o teléfono."
         : rawMsg || "Hubo un problema al procesar tu solicitud. Por favor intenta de nuevo o llámanos directamente."
       setErrorMessage(msg)
     }
@@ -93,8 +93,8 @@ export default function LeadForm({ initialService = "", onClose }: LeadFormProps
         <h3>{isAlta ? "¡Solicitud prioritaria recibida!" : "¡Hemos recibido tu solicitud!"}</h3>
         <p>
           Gracias, <strong>{formData.fullName}</strong>. {isAlta
-            ? "Debido a la urgencia alta de tu trámite, tu caso ha ingresado a nuestra cola de atención preferencial. Un orientador revisará los datos preliminares y se comunicará contigo a la brevedad dentro de nuestro horario hábil."
-            : `Un orientador revisará los detalles preliminares de tu caso y se comunicará contigo al contacto proporcionado (${formData.contact}) dentro de nuestro horario hábil.`
+            ? "Debido a la urgencia alta indicada, tu solicitud ha ingresado a nuestra cola de atención prioritaria. Un orientador revisará tu consulta informativa y se comunicará contigo a la brevedad dentro de nuestro horario hábil."
+            : `Un orientador revisará tu consulta informativa y se comunicará contigo al contacto proporcionado (${formData.contact}) dentro de nuestro horario hábil.`
           }
         </p>
 
@@ -289,8 +289,8 @@ export default function LeadForm({ initialService = "", onClose }: LeadFormProps
 
       <div className="lead-form-group">
         <label className="lead-form-label" htmlFor="lead-description">
-          <span>Descripción general del caso</span>
-          <span className="optional-mark">Breve resumen</span>
+          <span>Resumen general de tu consulta</span>
+          <span className="optional-mark">Opcional</span>
         </label>
         <textarea
           id="lead-description"
@@ -349,7 +349,7 @@ export default function LeadForm({ initialService = "", onClose }: LeadFormProps
       <div className="lead-sla-notice">
         <Icon name="clock" />
         <p>
-          <strong>Compromiso de respuesta:</strong> Un orientador de Sin Fronteras revisará tu caso y te contactará por teléfono o WhatsApp ({contact.phone}) dentro de nuestro horario hábil (máximo 24 h hábiles).
+          <strong>Compromiso de respuesta:</strong> Un orientador de Sin Fronteras revisará tu consulta informativa y te contactará por teléfono o WhatsApp ({contact.phone}) dentro de nuestro horario hábil (máximo 24 h hábiles).
         </p>
       </div>
 

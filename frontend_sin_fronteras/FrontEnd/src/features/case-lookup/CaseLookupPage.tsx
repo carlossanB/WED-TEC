@@ -87,13 +87,9 @@ interface CaseLookupPageProps {
 
 type LookupTab = "uscis" | "court"
 
-function formatANumber(raw: string): string {
-  const digits = raw.replace(/\D/g, "").slice(0, 9)
-  if (!digits) return ""
-  if (digits.length <= 3) return `A-${digits}`
-  if (digits.length <= 6) return `A-${digits.slice(0, 3)}-${digits.slice(3)}`
-  return `A-${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`
-}
+const COURT_WHATSAPP_URL = `${contact.whatsapp}?text=${encodeURIComponent(
+  "Hola Servicios Sin Fronteras, tengo un proceso en Corte de Inmigración (EOIR) y deseo información sobre apoyo administrativo y organización de documentos.",
+)}`
 
 export default function CaseLookupPage({ onOpenConsultation }: CaseLookupPageProps) {
   const [termsAccepted, setTermsAccepted] = useState(() =>
@@ -105,31 +101,11 @@ export default function CaseLookupPage({ onOpenConsultation }: CaseLookupPagePro
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<CaseLookupResult | null>(null)
   const [error, setError] = useState<CaseLookupError | null>(null)
-  const [aNumberInput, setANumberInput] = useState("")
-  const [courtOriented, setCourtOriented] = useState(false)
-  const [courtError, setCourtError] = useState("")
   const inputRef = useRef<HTMLInputElement>(null)
   const resultsRef = useRef<HTMLDivElement>(null)
 
   const validationError = validateReceipt(receiptInput)
   const canSubmit = receiptInput.length === 13 && !validationError && !loading && privacyAccepted
-
-  const handleANumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const formatted = formatANumber(e.target.value)
-    setANumberInput(formatted)
-    setCourtError("")
-    setCourtOriented(false)
-  }
-
-  const handleCourtSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    const digits = aNumberInput.replace(/\D/g, "")
-    if (digits.length < 8 || digits.length > 9) {
-      setCourtError("El Número A debe contener 8 o 9 dígitos (ej. A-123-456-789).")
-      return
-    }
-    setCourtOriented(true)
-  }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const formatted = formatReceiptInput(e.target.value)
@@ -201,7 +177,7 @@ export default function CaseLookupPage({ onOpenConsultation }: CaseLookupPagePro
             onClick={() => setActiveTab("court")}
           >
             <Icon name="scale" />
-            <span>Caso en Corte (EOIR / Número A)</span>
+            <span>Caso en Corte (EOIR)</span>
           </button>
         </div>
 
@@ -398,7 +374,7 @@ export default function CaseLookupPage({ onOpenConsultation }: CaseLookupPagePro
                   <strong>¿Tienes un caso ante la Corte de Inmigración (EOIR)?</strong>
                 </div>
                 <p>
-                  Los procesos ante la corte no se consultan con un recibo de USCIS sino con tu Número A. Puedes consultar la orientación de tu corte aquí mismo:
+                  Los procesos ante la corte (EOIR) no se consultan con un recibo de USCIS, sino en los canales oficiales del Departamento de Justicia. Revisa nuestra guía de orientación sin ingresar datos confidenciales aquí:
                 </p>
                 <div className="cl-court-notice-actions">
                   <button
@@ -406,9 +382,9 @@ export default function CaseLookupPage({ onOpenConsultation }: CaseLookupPagePro
                     className="cl-court-btn cl-court-btn--wa"
                     onClick={() => setActiveTab("court")}
                   >
-                    <Icon name="scale" /> Ir a pestaña de Corte (Número A)
+                    <Icon name="scale" /> Ver orientación de Corte (EOIR)
                   </button>
-                  <a href={contact.whatsapp} target="_blank" rel="noreferrer" className="cl-court-btn cl-court-btn--tel">
+                  <a href={COURT_WHATSAPP_URL} target="_blank" rel="noreferrer" className="cl-court-btn cl-court-btn--tel">
                     <Icon name="whatsapp" /> Contactar por WhatsApp
                   </a>
                 </div>
@@ -460,102 +436,78 @@ export default function CaseLookupPage({ onOpenConsultation }: CaseLookupPagePro
               <span className="cl-chat-eyebrow">DEPARTAMENTO DE JUSTICIA · SISTEMA EOIR</span>
               <h1>Orientación para Casos en Corte de Inmigración</h1>
               <p>
-                Los procesos ante la corte de inmigración (EOIR) no son trámites administrativos de USCIS. Se gestionan con tu Número de Extranjero (A-Number de 9 dígitos) y requieren atención prioritaria para audiencias y notificaciones de comparecencia (NTA).
+                Los procesos ante la Corte de Inmigración (EOIR) no se verifican con recibos de USCIS, sino directamente en los canales oficiales del Departamento de Justicia. Por tu privacidad, en este sitio web no solicitamos ni almacenamos tu Número A.
               </p>
             </div>
 
             <div className="cl-court-form-card">
-              <form onSubmit={handleCourtSubmit} className="cl-chat-form" noValidate>
-                <label htmlFor="court-a-number" className="cl-court-input-label">
-                  <strong>Ingresa tu Número A (Alien Registration Number)</strong>
-                  <span>Formato guiado: A-XXX-XXX-XXX (8 o 9 dígitos)</span>
-                </label>
-                <div className={`cl-chat-input-wrap ${courtError ? "cl-chat-input-wrap--error" : aNumberInput.replace(/\D/g, "").length >= 8 ? "cl-chat-input-wrap--valid" : ""}`}>
-                  <Icon name="shield" className="cl-chat-input-icon" />
-                  <input
-                    id="court-a-number"
-                    type="text"
-                    value={aNumberInput}
-                    onChange={handleANumberChange}
-                    placeholder="A-123-456-789"
-                    maxLength={13}
-                    autoComplete="off"
-                    spellCheck={false}
-                    className="cl-chat-input"
-                  />
-                  <div className="cl-chat-input-right">
-                    <button
-                      type="submit"
-                      disabled={aNumberInput.replace(/\D/g, "").length < 8}
-                      className="cl-court-submit-btn"
-                    >
-                      <span>Obtener orientación</span>
-                      <Icon name="arrow" />
-                    </button>
-                  </div>
-                </div>
-                {courtError && (
-                  <span className="cl-field-error" role="alert" style={{ marginTop: "4px", display: "block" }}>
-                    {courtError}
-                  </span>
-                )}
-                <span className="cl-field-privacy" style={{ marginTop: "6px" }}>
-                  <Icon name="shield" />
-                  El Número A se encuentra en tu Notificación de Comparecencia (NTA / I-862), permiso de trabajo (EAD) o recibos oficiales.
+              <div className="cl-court-privacy-banner" role="note">
+                <Icon name="shield" />
+                <span>
+                  <strong>Privacidad garantizada:</strong> no necesitas ingresar tu Número A (Alien Number) ni enviar documentos en esta página. Usa tu Número A únicamente en los canales oficiales del gobierno de EE. UU. indicados abajo.
                 </span>
-              </form>
+              </div>
 
-              {courtOriented ? (
-                <div className="cl-court-result-box" role="region" aria-live="polite">
-                  <div className="cl-court-result-header">
-                    <Icon name="check" />
-                    <h4>Orientación lista para tu Número A ({aNumberInput})</h4>
-                  </div>
+              <div className="cl-court-options-grid">
+                <div className="cl-court-option-card">
+                  <strong>1. Canales oficiales de la Corte (EOIR 24/7)</strong>
                   <p>
-                    Para revisar las fechas oficiales de audiencia en el sistema de la corte o recibir acompañamiento con un orientador de Sin Fronteras:
+                    Consulta la fecha y sede de tu próxima audiencia directamente ante el Departamento de Justicia usando los 9 dígitos de tu Número A (ubicado en tu Notificación de Comparecencia NTA):
                   </p>
+                  <a href="tel:18008987180" className="cl-eoir-phone-link">
+                    <Icon name="phone" /> 1-800-898-7180
+                  </a>
+                  <small>Línea gratuita automatizada (marca opción 2 para español).</small>
+                  <a
+                    href="https://acis.eoir.justice.gov"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="cl-court-btn cl-court-btn--tel"
+                    style={{ marginTop: "10px", justifyContent: "center" }}
+                  >
+                    <Icon name="external" /> Portal oficial acis.eoir.justice.gov ↗
+                  </a>
+                </div>
 
-                  <div className="cl-court-options-grid">
-                    <div className="cl-court-option-card">
-                      <strong>1. Sistema Telefónico Automatizado Oficial (EOIR 24/7):</strong>
-                      <p>Línea gratuita de la Corte de Inmigración (español e inglés):</p>
-                      <a href="tel:18008987180" className="cl-eoir-phone-link">
-                        <Icon name="phone" /> 1-800-898-7180
-                      </a>
-                      <small>Marca la opción 2 para español e ingresa los 9 dígitos de tu Número A.</small>
-                    </div>
-
-                    <div className="cl-court-option-card">
-                      <strong>2. Acompañamiento Sin Fronteras:</strong>
-                      <p>Revisamos tus plazos, NTA y te conectamos con abogados licenciados de inmigración:</p>
-                      <a
-                        href={`${contact.whatsapp}?text=${encodeURIComponent(`Hola, tengo un caso en Corte de Inmigración (EOIR) con Número A: ${aNumberInput}. Deseo orientación profesional para mi audiencia.`)}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="button button-primary"
-                        style={{ minHeight: "42px", fontSize: "12px", width: "100%", justifyContent: "center" }}
-                      >
-                        <Icon name="whatsapp" /> Escribir por WhatsApp con este Número A
-                      </a>
-                    </div>
+                <div className="cl-court-option-card">
+                  <strong>2. Apoyo Administrativo Sin Fronteras</strong>
+                  <p>
+                    Si tienes una audiencia próxima, consulta cuanto antes con un abogado de inmigración licenciado. Para apoyo administrativo, control de avisos y organización documental (no brindamos representación legal en corte), contáctanos directamente:
+                  </p>
+                  <div className="cl-court-contact-stack">
+                    <a
+                      href={COURT_WHATSAPP_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="button button-primary cl-court-action-btn"
+                    >
+                      <Icon name="whatsapp" /> Escribir por WhatsApp
+                    </a>
+                    <a
+                      href={contact.tel}
+                      className="button button-secondary cl-court-action-btn"
+                    >
+                      <Icon name="phone" /> Llamar al {contact.phone}
+                    </a>
                   </div>
+                  <small>No compartas tu Número A ni documentos confidenciales en este sitio web.</small>
                 </div>
-              ) : (
-                <div className="cl-court-static-guide">
-                  <h4>Canales oficiales para casos en Corte (EOIR):</h4>
-                  <ul>
-                    <li>
-                      <strong>Línea automatizada oficial 24/7:</strong> Llama al <a href="tel:18008987180"><strong>1-800-898-7180</strong></a> (opción 2 para español).
-                    </li>
-                    <li>
-                      <strong>Portal web oficial de la corte:</strong> Puedes consultar en <a href="https://acis.eoir.justice.gov" target="_blank" rel="noreferrer">acis.eoir.justice.gov ↗</a>.
-                    </li>
-                    <li>
-                      <strong>Orientación y defensa:</strong> Si tienes audiencia próxima o orden de comparecencia, contáctanos al <a href={contact.tel}><strong>{contact.phone}</strong></a> o por <a href={contact.whatsapp} target="_blank" rel="noreferrer"><strong>WhatsApp</strong></a>.
-                    </li>
-                  </ul>
-                </div>
-              )}
+              </div>
+
+              <div className="cl-court-static-guide">
+                <h4>Recomendaciones importantes si tienes citación en corte:</h4>
+                <ul>
+                  <li>
+                    <strong>No faltes a tu audiencia:</strong> ausentarte de una cita ante el juez puede generar una orden de remoción en ausencia.
+                  </li>
+                  <li>
+                    <strong>Mantén tu dirección actualizada:</strong> verifica que la corte tenga tu domicilio vigente para recibir todas las notificaciones oficiales.
+                  </li>
+                  <li>
+                    <strong>Asesoría legal calificada:</strong> únicamente un abogado de inmigración licenciado o representante acreditado por el DOJ puede representarte frente al juez.
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         )}

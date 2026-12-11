@@ -6,7 +6,8 @@ import { servicesData, serviceCategories } from "@/data/servicesData"
 import Icon from "@/shared/ui/Icon"
 
 function getCategoryFromPath(path: string) {
-  const category = new URLSearchParams(path.split("?")[1] ?? "").get("categoria")
+  const raw = new URLSearchParams(path.split("?")[1] ?? "").get("categoria")
+  const category = raw === "defensa-corte" ? "procesos-corte" : raw
   return serviceCategories.some(item => item.id === category) ? category! : "all"
 }
 

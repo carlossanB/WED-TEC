@@ -15,7 +15,7 @@ export interface ServiceDetail {
   title: string
   shortTitle: string
   category: string
-  categorySlug: 'proteccion' | 'estatus-trabajo' | 'familia-alivio' | 'defensa-corte'
+  categorySlug: 'proteccion' | 'estatus-trabajo' | 'familia-alivio' | 'procesos-corte'
   badge: string
   icon: string
   estimatedTime: string

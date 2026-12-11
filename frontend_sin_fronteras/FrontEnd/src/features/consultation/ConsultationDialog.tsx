@@ -49,12 +49,12 @@ export default function ConsultationDialog({
       </button>
 
       <div className="consultation-dialog-header">
-        <span className="eyebrow">EVALUACIÓN INICIAL · ORIENTACIÓN HUMANA</span>
+        <span className="eyebrow">ORIENTACIÓN INICIAL · APOYO ADMINISTRATIVO</span>
         <h2 id="consultation-modal-title">
-          {serviceTitle ? `Evaluación para: ${serviceTitle}` : "Solicita una evaluación inicial"}
+          {serviceTitle ? `Orientación para: ${serviceTitle}` : "Solicita una evaluación inicial"}
         </h2>
         <p>
-          Déjanos tus datos de contacto y un orientador revisará tu situación para explicarte los pasos a seguir.
+          Déjanos tus datos de contacto y un orientador te explicará cómo podemos apoyarte con información general y organización documental.
         </p>
       </div>
 

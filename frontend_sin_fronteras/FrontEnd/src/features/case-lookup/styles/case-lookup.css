@@ -1196,10 +1196,56 @@
   margin: 0 0 1rem;
 }
 
+.cl-court-privacy-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 1.15rem;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text);
+  text-align: left;
+}
+
+.cl-court-privacy-banner .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--secondary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cl-court-privacy-banner strong {
+  color: var(--heading);
+}
+
+.cl-court-contact-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.cl-court-action-btn {
+  min-height: 42px;
+  padding: 0 14px;
+  font-size: 12px;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+}
+
 .cl-court-options-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
+  text-align: left;
 }
 
 .cl-court-option-card {

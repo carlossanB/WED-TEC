@@ -1812,11 +1812,6 @@
 }
 
 @media (max-width: 640px) {
-  body:has(.asylum-service-page) .mobile-contact,
-  body:has(.asylum-service-page) .whatsapp-float {
-    display: none;
-  }
-
   .asylum-content-section {
     padding: 28px 20px 34px;
   }
