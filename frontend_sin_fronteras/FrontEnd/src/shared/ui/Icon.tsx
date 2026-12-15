@@ -28,6 +28,8 @@ const paths: Record<string, string> = {
   search: "M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z",
   info: "M12 16v-4M12 8h.01M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0Z",
   external: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3",
+  mapPin: "M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+  star: "m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5Z",
   "file-search": "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6ZM14 2v6h6M11 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 0 2.5 2.5",
 }
 
@@ -40,7 +42,7 @@ export default function Icon({
   className?: string
   style?: CSSProperties
 }) {
-  const isFilled = name === "whatsapp"
+  const isFilled = name === "whatsapp" || name === "star"
 
   return (
     <svg

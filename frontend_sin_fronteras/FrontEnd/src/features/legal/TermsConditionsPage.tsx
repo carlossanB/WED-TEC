@@ -140,10 +140,10 @@ export default function TermsConditionsPage() {
               </p>
               <div className="legal-address-box">
                 <strong>SERVICIOS SIN FRONTERAS LLC</strong>
-                Correo: <a href="mailto:direccion.administrativa@sinfronteras.llc">direccion.administrativa@sinfronteras.llc</a><br />
+                Correo: <a href="mailto:servicioalcliente@serviciossinfronteras.llc">servicioalcliente@serviciossinfronteras.llc</a><br />
                 Atención: JAVIER ROJAS<br />
-                F2700 S.T MIAMI TRAIL. SUITE 4.<br />
-                FLORIDA, FL, 34239. United States of America
+                2700 S Tamiami Trail, Suite 4<br />
+                Sarasota, FL 34239, United States of America
               </div>
             </section>
           </main>

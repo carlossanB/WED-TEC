@@ -18,7 +18,7 @@ export default function HomePage({ onOpenConsultation }: HomePageProps) {
       <NeedShortcuts />
       <FeaturedServices />
       <ProcessSteps />
-      <TrustSection />
+      <TrustSection onOpenConsultation={() => onOpenConsultation("")} />
       <HomeNewsSection onOpenConsultation={onOpenConsultation} />
       <FAQ />
       <FinalCTA onOpenConsultation={() => onOpenConsultation("")} />

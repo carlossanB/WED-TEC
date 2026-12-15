@@ -1,8 +1,14 @@
 import { useRef } from "react"
 import { siteImages } from "@/data/media"
+import { contact } from "@/data/navigation"
+import Button from "@/shared/ui/Button"
 import Icon from "@/shared/ui/Icon"
 import ResponsiveImage from "@/shared/ui/ResponsiveImage"
 import { useTrustMotion } from "../hooks/useTrustMotion"
+
+interface TrustSectionProps {
+  onOpenConsultation?: () => void
+}
 
 const reasons = [
   ["people",   "Acompañamiento humano",         "Atención cercana y escucha respetuosa."],
@@ -11,7 +17,7 @@ const reasons = [
   ["document", "Tu proceso organizado",         "Claridad sobre documentos y próximos pasos."],
 ] as const
 
-export default function TrustSection() {
+export default function TrustSection({ onOpenConsultation }: TrustSectionProps) {
   const section = useRef<HTMLElement>(null)
   useTrustMotion(section)
 
@@ -89,6 +95,60 @@ export default function TrustSection() {
           ))}
         </div>
 
+      </div>
+
+      {/* ── Bloque P1: Opciones de pago + Reseñas verificadas en Google ── */}
+      <div className="container trust-proof-grid">
+        <article className="trust-proof-card trust-proof-payment">
+          <div className="trust-proof-top">
+            <span className="trust-proof-icon" aria-hidden="true">
+              <Icon name="card" />
+            </span>
+            <span className="trust-proof-eyebrow">TRANSPARENCIA EN COSTOS</span>
+          </div>
+          <h3>Opciones de pago según tu trámite</h3>
+          <p>
+            En la evaluación inicial, te explicamos el costo del servicio y las opciones de pago disponibles antes de que decidas cómo avanzar.
+          </p>
+          <div className="trust-proof-actions">
+            <Button onClick={onOpenConsultation}>Solicitar evaluación</Button>
+          </div>
+        </article>
+
+        <article className="trust-proof-card trust-proof-google">
+          <div className="trust-proof-top">
+            <span className="trust-proof-icon" aria-hidden="true">
+              <Icon name="star" />
+            </span>
+            <span className="trust-proof-eyebrow">PERFIL VERIFICADO EN GOOGLE</span>
+          </div>
+          <div className="trust-google-rating">
+            <span className="trust-google-stars" aria-label={`Calificación ${contact.googleRating} de 5 en Google`}>
+              <Icon name="star" />
+              <Icon name="star" />
+              <Icon name="star" />
+              <Icon name="star" />
+              <Icon name="star" />
+            </span>
+            <h3>
+              {contact.googleRating} ★ en Google · {contact.googleReviewCount} opiniones
+            </h3>
+          </div>
+          <p>
+            Consulta las opiniones públicas compartidas en Google sobre la atención y el apoyo administrativo de nuestra oficina en Sarasota, FL.
+          </p>
+          <div className="trust-proof-actions">
+            <a
+              href={contact.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="button trust-google-btn"
+            >
+              <Icon name="mapPin" />
+              <span>Ver reseñas ↗</span>
+            </a>
+          </div>
+        </article>
       </div>
     </section>
   )

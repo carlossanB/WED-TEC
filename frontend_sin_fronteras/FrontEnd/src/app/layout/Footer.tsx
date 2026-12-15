@@ -49,10 +49,20 @@ export default function Footer() {
 
           <div className="footer-contact">
             <h3>Hablemos</h3>
-            <a href={contact.tel}>{contact.phone}</a>
+            <a href={contact.tel} className="footer-phone-line">{contact.phoneNote}</a>
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
             <a href={contact.whatsapp} target="_blank" rel="noreferrer">
               WhatsApp ↗
+            </a>
+            <span className="footer-meta-line">{contact.address}</span>
+            <span className="footer-meta-line">{contact.hours}</span>
+            <a
+              href={contact.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="footer-maps-link"
+            >
+              Ver en Google Maps ↗
             </a>
             <span>Atención en todo Estados Unidos</span>
           </div>

@@ -1074,3 +1074,218 @@ h1 span { color: var(--secondary); }
   }
 }
 
+/* ── P1: Confianza (Opciones de pago + Reseñas Google) y Contacto/Footer ── */
+.trust-proof-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.trust-proof-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px 30px;
+  border-radius: 16px;
+  background: rgba(0, 46, 127, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 3px solid var(--accent);
+  box-shadow: 0 14px 34px rgba(2, 12, 24, 0.30);
+  backdrop-filter: blur(12px);
+}
+
+.trust-proof-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.trust-proof-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 193, 0, 0.16);
+  border: 1px solid rgba(255, 193, 0, 0.40);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.trust-proof-icon .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.trust-proof-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+}
+
+.trust-proof-card h3 {
+  font-size: clamp(19px, 1.9vw, 23px);
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 0;
+}
+
+.trust-proof-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+.trust-google-rating {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trust-google-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+}
+
+.trust-google-stars .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.trust-proof-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.trust-proof-actions .button {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.trust-google-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  gap: 8px;
+}
+
+.trust-google-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  transform: translateY(-2px);
+}
+
+.final-copy {
+  max-width: 600px;
+}
+
+.final-contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.final-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #f1f5f9;
+}
+
+.final-contact-item .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.final-contact-item a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 193, 0, 0.55);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.final-contact-item a:hover {
+  color: var(--accent);
+}
+
+.final-maps-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  gap: 8px;
+  min-height: 46px;
+}
+
+.final-maps-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: var(--accent);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.footer-phone-line {
+  font-weight: 650;
+  color: var(--heading) !important;
+}
+
+.footer-meta-line {
+  line-height: 1.5;
+}
+
+.footer-maps-link {
+  display: inline-block !important;
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--primary) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+[data-theme='dark'] .footer-maps-link {
+  color: var(--accent) !important;
+}
+
+@media (max-width: 860px) {
+  .trust-proof-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .trust-proof-card {
+    padding: 22px 20px;
+  }
+
+  .trust-proof-actions .button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
