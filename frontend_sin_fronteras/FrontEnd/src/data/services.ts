@@ -47,10 +47,10 @@ export const needs = [
   },
   {
     title: 'Tengo un proceso en la corte',
-    subtitle: 'Defensa y representación · EOIR',
+    subtitle: 'Apoyo documental y control de avisos · EOIR',
     icon: 'scale',
-    target: 'representante-en-corte',
-    slug: 'representante-en-corte',
+    target: 'apoyo-en-corte',
+    slug: 'apoyo-en-corte',
   },
   {
     title: 'Quiero obtener la residencia',

@@ -3,6 +3,7 @@ import SiteLayout from "@/app/layout/SiteLayout"
 import { RouterProvider, useRouter } from "@/app/providers/RouterProvider"
 import CaseLookupPage from "@/features/case-lookup/CaseLookupPage"
 import ConsultationDialog from "@/features/consultation/ConsultationDialog"
+import FaqPage from "@/features/faq/FaqPage"
 import HomePage from "@/features/home/HomePage"
 import PrivacyPolicyPage from "@/features/legal/PrivacyPolicyPage"
 import TermsConditionsPage from "@/features/legal/TermsConditionsPage"
@@ -45,7 +46,9 @@ function AppContent() {
           ? <CaseLookupPage onOpenConsultation={() => handleOpenConsultation("Consulta de Caso USCIS")} />
           : route.kind === "news-portal"
             ? <NewsPortalPage onOpenConsultation={handleOpenConsultation} />
-            : route.kind === "privacy-policy"
+            : route.kind === "faq"
+              ? <FaqPage onOpenConsultation={handleOpenConsultation} />
+              : route.kind === "privacy-policy"
               ? <PrivacyPolicyPage />
               : route.kind === "terms-conditions"
                 ? <TermsConditionsPage />

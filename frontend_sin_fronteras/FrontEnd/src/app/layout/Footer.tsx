@@ -32,7 +32,7 @@ export default function Footer() {
             <Link href="/servicios/asilo">Asilo Migratorio</Link>
             <Link href="/servicios/permiso-de-trabajo">Permiso de Trabajo (EAD)</Link>
             <Link href="/servicios/ajuste-de-estatus">Ajuste de Estatus (Green Card)</Link>
-            <Link href="/servicios/representante-en-corte">Defensa en Corte</Link>
+            <Link href="/servicios/apoyo-en-corte">Apoyo en Corte Migratoria</Link>
             <Link href="/servicios" className="footer-all-services">
               Ver los 12 servicios →
             </Link>
@@ -42,8 +42,9 @@ export default function Footer() {
             <h3>Navegación</h3>
             <Link href="/">Inicio</Link>
             <Link href="/servicios">Todos los Servicios</Link>
-            <Link href="/#acompanamiento">Cómo te acompañamos</Link>
-            <Link href="/#preguntas-frecuentes">Preguntas frecuentes</Link>
+            <Link href="/noticias">Noticias</Link>
+            <Link href="/preguntas-frecuentes">Preguntas frecuentes</Link>
+            <Link href="/consulta-caso">Consulta USCIS</Link>
             <Link href="/#contacto">Contacto</Link>
           </div>
 
@@ -76,8 +77,10 @@ export default function Footer() {
           </div>
         </div>
         <p className="footer-legal">
-          La información de este sitio web es exclusivamente de carácter general y formativo; no constituye
-          asesoría legal vinculante ni garantiza resultados ante USCIS o la Corte de Inmigración.
+          SERVICIOS SIN FRONTERAS LLC no es una firma de abogados. La información de este sitio web y
+          nuestro apoyo administrativo y documental tienen carácter exclusivamente informativo y operativo
+          bajo dirección del cliente; no constituyen asesoría ni representación legal ante USCIS o la
+          Corte de Inmigración.
         </p>
       </div>
     </footer>

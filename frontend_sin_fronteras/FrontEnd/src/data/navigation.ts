@@ -1,8 +1,11 @@
 export const navigation = [
-  ['Inicio', '#inicio'], ['Servicios', '#servicios'], ['Acompañamiento', '#acompanamiento'],
-  ['Confianza', '#confianza'], ['Noticias', '/noticias'], ['Preguntas frecuentes', '#preguntas-frecuentes'], ['Contacto', '#contacto'],
+  ['Inicio', '/'],
+  ['Servicios', '/servicios'],
+  ['Noticias', '/noticias'],
+  ['Preguntas frecuentes', '/preguntas-frecuentes'],
   ['Consulta USCIS', '/consulta-caso'],
-]
+  ['Contacto', '#contacto'],
+] as const
 export const contact = {
   phone: '+1 (929) 284-1573',
   phoneNote: 'Línea de atención: +1 (929) 284-1573 · Sede en Sarasota, FL',

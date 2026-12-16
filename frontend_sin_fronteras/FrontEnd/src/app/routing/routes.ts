@@ -15,7 +15,7 @@ export const SERVICE_ROUTES = {
   visaU: "/servicios/visa-u",
   naturalizacion: "/servicios/naturalizacion",
   waiverPerdonMigratorio: "/servicios/waiver-perdon-migratorio",
-  representanteEnCorte: "/servicios/representante-en-corte",
+  apoyoEnCorte: "/servicios/apoyo-en-corte",
   apelacion: "/servicios/apelacion",
   fianza: "/servicios/fianza",
   ajusteDeEstatus: "/servicios/ajuste-de-estatus",

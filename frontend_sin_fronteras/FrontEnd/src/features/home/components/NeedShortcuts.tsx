@@ -35,6 +35,23 @@ export default function NeedShortcuts() {
             </Link>
           ))}
         </div>
+
+        <div className="needs-gateway-bar">
+          <Link href="/servicios" className="button button-primary needs-gateway-cta">
+            <span>Explorar los 12 servicios</span>
+            <Icon name="arrow" />
+          </Link>
+          <div className="needs-gateway-links">
+            <Link href="/consulta-caso" className="text-link">
+              <span>Consultar recibo USCIS</span>
+              <Icon name="arrow" />
+            </Link>
+            <Link href="/noticias" className="text-link">
+              <span>Ver noticias migratorias</span>
+              <Icon name="arrow" />
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   )

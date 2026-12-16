@@ -13,6 +13,7 @@ export interface RouterContextType {
   isServiceDetail: boolean
   isCaseLookup: boolean
   isNewsPortal: boolean
+  isFaq: boolean
   currentService?: ServiceDetail
 }
 
@@ -27,9 +28,12 @@ function getCurrentPath(): string {
 
 function getDocumentTitle(route: AppRoute): string {
   if (route.kind === "service-detail") return `${route.service.title} | Servicios Sin Fronteras`
-  if (route.kind === "services-index") return "Servicios Migratorios y Legales | Servicios Sin Fronteras"
+  if (route.kind === "services-index") return "Catálogo de Servicios | Servicios Sin Fronteras"
   if (route.kind === "case-lookup") return "Consulta tu caso USCIS | Servicios Sin Fronteras"
   if (route.kind === "news-portal") return "Portal de Noticias Migratorias | Servicios Sin Fronteras"
+  if (route.kind === "faq") return "Preguntas Frecuentes | Servicios Sin Fronteras"
+  if (route.kind === "privacy-policy") return "Políticas de Privacidad | Servicios Sin Fronteras"
+  if (route.kind === "terms-conditions") return "Términos y Condiciones | Servicios Sin Fronteras"
   return "Servicios Sin Fronteras | Guía clara y humana"
 }
 
@@ -137,6 +141,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
       isServiceDetail: route.kind === "service-detail",
       isCaseLookup: route.kind === "case-lookup",
       isNewsPortal: route.kind === "news-portal",
+      isFaq: route.kind === "faq",
       currentService,
     }
   }, [currentPath, navigate, route])

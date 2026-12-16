@@ -15,7 +15,7 @@ interface HeaderProps {
 }
 
 export default function Header({ onOpenConsultation }: HeaderProps) {
-  const { currentPath, isHome, isServiceDetail, isServicesIndex, isCaseLookup } = useRouter()
+  const { currentPath, isHome, isServiceDetail, isServicesIndex, isCaseLookup, isNewsPortal, isFaq } = useRouter()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [megaMenuOpen, setMegaMenuOpen] = useState(false)
@@ -154,10 +154,10 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
               }
 
               const isItemActive =
-                (isHome && href === "#inicio" && currentPath === "/") ||
+                (isHome && href === "/") ||
                 (isCaseLookup && href === "/consulta-caso") ||
-                (href === "/consulta-caso" && currentPath.startsWith("/consulta-caso")) ||
-                (href === "/noticias" && currentPath.startsWith("/noticias"))
+                (isNewsPortal && href === "/noticias") ||
+                (isFaq && href === "/preguntas-frecuentes")
 
               return (
                 <Link

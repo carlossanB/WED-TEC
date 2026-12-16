@@ -12,7 +12,7 @@ const introDescription = [
 const steps = [
   ["Cuéntanos qué necesitas.", "Te escuchamos con respeto para entender qué te preocupa y qué apoyo buscas."],
   ["Revisamos contigo las opciones disponibles.", "Te ayudamos a orientarte con información clara, sin promesas ni respuestas universales."],
-  ["Te conectamos con el apoyo adecuado para avanzar.", "Te acercamos a profesionales y recursos apropiados para tu situación."],
+  ["Organizamos y preparamos tu documentación.", "Te asistimos en el llenado administrativo de formularios y el orden de tus documentos bajo tu dirección."],
   ["Acompañamos tu siguiente paso.", "Te ayudamos a mantener claridad sobre documentos, fechas y próximos avances."],
 ]
 

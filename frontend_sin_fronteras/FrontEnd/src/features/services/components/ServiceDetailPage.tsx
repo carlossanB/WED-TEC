@@ -114,6 +114,16 @@ export default function ServiceDetailPage({
                   <span>Consulta por WhatsApp ↗</span>
                 </a>
               </div>
+
+              <div className="service-scope-note" role="note">
+                <Icon name="info" />
+                <p>
+                  <strong>Alcance del servicio:</strong> Servicios Sin Fronteras LLC no es una firma de
+                  abogados. Brindamos asistencia administrativa, organización documental y apoyo
+                  informativo bajo tu dirección; no prestamos asesoría ni representación legal ante USCIS
+                  ni cortes.
+                </p>
+              </div>
             </div>
 
             <aside className="service-hero-aside">
@@ -123,22 +133,22 @@ export default function ServiceDetailPage({
                   <h3>Acompañamiento Sin Fronteras</h3>
                 </div>
                 <p className="aside-card-desc">
-                  Cada caso migratorio es único. Te brindamos un camino claro, humano y profesional
-                  para proteger tu tranquilidad y la de tu familia en Estados Unidos.
+                  Cada trámite es único. Te brindamos apoyo administrativo, organización documental y
+                  orientación informativa clara bajo tu dirección en Estados Unidos.
                 </p>
 
                 <ul className="aside-features">
                   <li>
                     <Icon name="check" />
-                    <span>Evaluación honesta y sin falsas promesas</span>
+                    <span>Orientación honesta y sin falsas promesas</span>
                   </li>
                   <li>
                     <Icon name="check" />
-                    <span>Preparación minuciosa de cada formulario</span>
+                    <span>Asistencia administrativa en preparación de formularios</span>
                   </li>
                   <li>
                     <Icon name="check" />
-                    <span>Seguimiento continuo hasta la resolución</span>
+                    <span>Acompañamiento administrativo y orden documental</span>
                   </li>
                   <li>
                     <Icon name="check" />
@@ -427,10 +437,11 @@ export default function ServiceDetailPage({
 
         <div className="service-legal-disclaimer">
           <p>
-            <strong>Aviso Legal y Transparencia:</strong> La información contenida en esta página tiene fines
-            estrictamente informativos y orientativos, no constituyendo asesoramiento jurídico vinculante. Cada caso
-            posee circunstancias particulares que requieren evaluación individual por parte de un profesional
-            calificado antes de presentar cualquier solicitud ante USCIS o la Corte de Inmigración.
+            <strong>Aviso Legal y Transparencia:</strong> SERVICIOS SIN FRONTERAS LLC no es una firma de
+            abogados ni presta asesoría ni representación legal. La información y los servicios descritos
+            corresponden únicamente a apoyo administrativo, preparación documental bajo dirección del
+            cliente y orientación informativa general. Para asesoramiento jurídico o representación ante
+            USCIS o la Corte de Inmigración, consulta siempre con un abogado de inmigración licenciado.
           </p>
         </div>
       </div>

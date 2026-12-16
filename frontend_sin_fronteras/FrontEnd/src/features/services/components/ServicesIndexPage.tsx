@@ -51,10 +51,20 @@ export default function ServicesIndexPage() {
 
           <div className="index-title-area">
             <span className="eyebrow">CATÁLOGO COMPLETO</span>
-            <h1>12 Soluciones para tu Camino Migratorio</h1>
+            <h1>12 Servicios de Apoyo Documental y Administrativo</h1>
             <p>
-              Explora cada uno de nuestros servicios especializados. Haz clic en cualquiera de ellos
-              para conocer sus requisitos, tiempos, beneficios y cómo te acompañamos paso a paso.
+              Explora cada una de nuestras áreas de apoyo informativo y preparación documental. Haz
+              clic en cualquier servicio para conocer sus requisitos generales, tiempos estimados y
+              cómo organizamos tu trámite paso a paso.
+            </p>
+          </div>
+
+          <div className="service-scope-note service-scope-note--catalog" role="note">
+            <Icon name="info" />
+            <p>
+              <strong>Transparencia:</strong> SERVICIOS SIN FRONTERAS LLC no es una firma de abogados.
+              Brindamos asistencia administrativa, organización documental y apoyo informativo bajo tu
+              dirección; no prestamos asesoría ni representación legal.
             </p>
           </div>
 

@@ -1,6 +1,4 @@
-import HomeNewsSection from "@/features/news/components/HomeNewsSection"
 import FAQ from "./components/FAQ"
-import FeaturedServices from "./components/FeaturedServices"
 import FinalCTA from "./components/FinalCTA"
 import Hero from "./components/Hero"
 import NeedShortcuts from "./components/NeedShortcuts"
@@ -16,11 +14,9 @@ export default function HomePage({ onOpenConsultation }: HomePageProps) {
     <>
       <Hero onOpenConsultation={() => onOpenConsultation("")} />
       <NeedShortcuts />
-      <FeaturedServices />
       <ProcessSteps />
       <TrustSection onOpenConsultation={() => onOpenConsultation("")} />
-      <HomeNewsSection onOpenConsultation={onOpenConsultation} />
-      <FAQ />
+      <FAQ onOpenConsultation={() => onOpenConsultation("")} />
       <FinalCTA onOpenConsultation={() => onOpenConsultation("")} />
     </>
   )

@@ -108,18 +108,18 @@ html, body { overflow-x: clip; }
 }
 
 /* Always-white branded loading scene; four panels converge at completion. */
-.initial-loader { overflow: hidden; z-index: 150; background: #fff; color: #102a43; }
+.initial-loader { overflow: hidden; z-index: 150; background: #fff; color: #002E7F; }
 .initial-loader-content { position: relative; z-index: 1; }
 .initial-loader-logo { display: block; width: 82px; height: 82px; object-fit: contain; margin: 0 auto 15px; }
-.initial-loader-brand small { color: #526578; }
-.initial-loader-brand strong { color: #102a43; }
-.initial-loader-brand strong span { color: #1b647a; }
+.initial-loader-brand small { color: #475569; }
+.initial-loader-brand strong { color: #002E7F; }
+.initial-loader-brand strong span { color: #ffc100; }
 .initial-loader-track { background: #dce3ee; }
-.initial-loader-progress { background: #1b647a; }
-.initial-loader-panel { position: absolute; z-index: 2; width: 50%; height: 50%; pointer-events: none; background: #e8f3f5; }
+.initial-loader-progress { background: #002E7F; }
+.initial-loader-panel { position: absolute; z-index: 2; width: 50%; height: 50%; pointer-events: none; background: #eef4fc; }
 .loader-panel-tl { top: 0; left: 0; transform: translate(-105%, -105%); }
-.loader-panel-tr { top: 0; right: 0; transform: translate(105%, -105%); background: #f4fafb; }
-.loader-panel-bl { bottom: 0; left: 0; transform: translate(-105%, 105%); background: #f4fafb; }
+.loader-panel-tr { top: 0; right: 0; transform: translate(105%, -105%); background: #f8fafc; }
+.loader-panel-bl { bottom: 0; left: 0; transform: translate(-105%, 105%); background: #f8fafc; }
 .loader-panel-br { bottom: 0; right: 0; transform: translate(105%, 105%); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

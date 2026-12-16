@@ -21,8 +21,8 @@ export default function ServicesMegaMenu({ isOpen, onClose }: ServicesMegaMenuPr
       <div className="mega-menu-inner">
         <div className="mega-menu-topbar">
           <div className="mega-menu-headline">
-            <span className="mega-menu-badge">12 SERVICIOS ESPECIALIZADOS</span>
-            <h4>Encuentra el trámite exacto para tu caso migratorio</h4>
+            <span className="mega-menu-badge">12 SERVICIOS DE APOYO DOCUMENTAL</span>
+            <h4>Encuentra la orientación administrativa para tu trámite</h4>
           </div>
           <Link href="/servicios" className="mega-menu-all-link" onClick={onClose}>
             <span>Ver catálogo completo</span>

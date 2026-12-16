@@ -1,4 +1,5 @@
 import { useRef } from "react"
+import Link from "@/app/navigation/Link"
 import { siteImages } from "@/data/media"
 import Button from "@/shared/ui/Button"
 import Icon from "@/shared/ui/Icon"
@@ -22,10 +23,10 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
         <div className="hero-content">
           <span className="eyebrow" data-hero-eyebrow><span className="small-line" /> CERCA DE TI, EN CADA PASO</span>
           <h1 data-hero-title>Orientación migratoria clara, honesta <span>y a tu lado.</span></h1>
-          <p data-hero-copy>Te ayudamos a entender tu camino migratorio, preparar tus trámites y coordinar el respaldo de abogados de inmigración licenciados cuando tu caso lo requiere.</p>
+          <p data-hero-copy>Te ayudamos a organizar tu documentación, preparar tus formularios bajo tu dirección y avanzar con orientación informativa clara en cada etapa administrativa.</p>
           <div className="hero-actions" data-hero-actions>
             <Button onClick={onOpenConsultation}>Solicita una evaluación inicial</Button>
-            <a className="text-link" href="#servicios">Explora tus opciones <Icon name="arrow" /></a>
+            <Link className="text-link" href="/servicios">Explora nuestros servicios <Icon name="arrow" /></Link>
           </div>
           <div className="hero-support" data-hero-support><Icon name="check" /> Atención cercana <span>·</span> En todo Estados Unidos</div>
         </div>
@@ -37,7 +38,7 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
           </div>
         </div>
 
-        <div className="legal-note"><Icon name="shield" /><p>Te acompañamos y conectamos con profesionales. La información de este sitio es general y no constituye asesoramiento legal.</p></div>
+        <div className="legal-note"><Icon name="shield" /><p>SERVICIOS SIN FRONTERAS LLC no es una firma de abogados. Ofrecemos apoyo administrativo, documental e informativo; este sitio no constituye asesoría ni representación legal.</p></div>
       </div>
     </section>
   )

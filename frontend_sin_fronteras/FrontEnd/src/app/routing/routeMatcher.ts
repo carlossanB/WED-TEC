@@ -8,6 +8,7 @@ export type AppRoute =
   | { kind: "service-not-found"; slug: string }
   | { kind: "case-lookup" }
   | { kind: "news-portal" }
+  | { kind: "faq" }
   | { kind: "privacy-policy" }
   | { kind: "terms-conditions" }
   | { kind: "not-found" }
@@ -22,6 +23,7 @@ export function matchRoute(pathname: string): AppRoute {
   if (path === "/servicios" || path === "/servicios/") return { kind: "services-index" }
   if (path === "/consulta-caso" || path === "/consulta-caso/") return { kind: "case-lookup" }
   if (path === "/noticias" || path === "/noticias/") return { kind: "news-portal" }
+  if (path === "/preguntas-frecuentes" || path === "/preguntas-frecuentes/" || path === "/faq" || path === "/faq/") return { kind: "faq" }
   if (path === "/politica-de-privacidad" || path === "/politica-de-privacidad/" || path === "/privacidad" || path === "/privacidad/") return { kind: "privacy-policy" }
   if (path === "/terminos-y-condiciones" || path === "/terminos-y-condiciones/" || path === "/terminos" || path === "/terminos/") return { kind: "terms-conditions" }
 

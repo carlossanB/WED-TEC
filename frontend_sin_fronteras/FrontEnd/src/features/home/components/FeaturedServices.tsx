@@ -16,20 +16,20 @@ const topics = [
 
 const serviceCategories = [
   {
-    title: "Protección y defensa",
-    description: "Orientación para asilo, protección humanitaria y procesos ante la corte.",
+    title: "Protección y procesos en corte",
+    description: "Orientación informativa y apoyo documental para asilo, protección humanitaria y trámites vinculados a corte.",
     examples: [
       { label: "Asilo", href: "/servicios/asilo" },
       { label: "Visa U", href: "/servicios/visa-u" },
-      { label: "Defensa en corte", href: "/servicios/representante-en-corte" },
+      { label: "Apoyo en corte", href: "/servicios/apoyo-en-corte" },
     ],
     icon: "shield",
     image: siteImages.trustCouple,
     href: "/servicios?categoria=proteccion",
   },
   {
-    title: "Familia y alivio legal",
-    description: "Alternativas para reunificación familiar, residencia y alivio migratorio.",
+    title: "Familia y alivio migratorio",
+    description: "Apoyo documental para peticiones familiares, ajuste de estatus y solicitudes de perdón migratorio.",
     examples: [
       { label: "Peticiones familiares", href: "/servicios/peticion-familiar" },
       { label: "Ajuste de estatus", href: "/servicios/ajuste-de-estatus" },
@@ -64,7 +64,7 @@ export default function FeaturedServices() {
         <div className="container services-showcase-banner-content" data-services-intro>
           <span className="eyebrow">NUESTROS SERVICIOS</span>
           <h2 id="featured-services-title">Explora las opciones que<br />se ajustan a <span>tu situación</span></h2>
-          <p>Cada proceso migratorio es único. Por eso, te ofrecemos una variedad de servicios diseñados para acompañarte en cada etapa de tu proyecto.</p>
+          <p>Cada caso migratorio es único. Por eso, te ofrecemos una variedad de servicios diseñados para acompañarte en cada etapa de tu proceso.</p>
           <Link href="/servicios" className="services-banner-link">
             Ver todos los servicios <Icon name="arrow" />
           </Link>
